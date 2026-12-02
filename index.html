@@ -13,6 +13,10 @@
   --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
   --gut:max(16px, env(safe-area-inset-left,0px));
   --gutR:max(16px, env(safe-area-inset-right,0px));
+  /* Header: Figma 1440 = 48px edge, 178px logo, 48px icon box */
+  --edge:clamp(16px,3.33vw,48px);
+  --logoW:clamp(128px,12.4vw,200px);
+  --ico:clamp(40px,3.33vw,48px);
   color-scheme:light;
 }
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:400;font-size:var(--h5);line-height:var(--lh);transition:background .5s,color .5s}
@@ -32,9 +36,10 @@ img{-webkit-user-drag:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Logo + icons (from Figma exports) */
-.logo{display:inline-flex;color:inherit;text-decoration:none;line-height:0}
-.logo svg{height:30px;width:auto}
-.ico{display:block;width:30px;height:30px}
+.logo{position:relative;display:block;width:var(--logoW);aspect-ratio:178/65;color:inherit;text-decoration:none;line-height:0}
+.logo .lp{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.logo .lp-ie{transition-delay:.08s}
+.ico{display:block;width:var(--ico);height:var(--ico)}
 .frag svg{display:block;height:30px;width:auto}
 .round{width:44px;height:44px;padding:0;border:0;background:none;color:var(--fg);cursor:pointer;border-radius:50%;display:inline-grid;place-items:center}
 .round svg{width:44px;height:44px;display:block}
@@ -46,13 +51,13 @@ img{-webkit-user-drag:none}
 .pill:hover,.pill:focus-visible{background:#f2efec;color:#000}
 
 /* Header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gutR) 18px var(--gut);font-size:24px;background:transparent;transition:background .3s}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:flex-start;padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) 16px max(var(--edge),env(safe-area-inset-left,0px));font-size:24px;background:transparent;transition:background .3s}
 header.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
 body[data-section="home"] header.top,body[data-section="weddings"] header.top{position:fixed;left:0;right:0;color:#fff}
-.burger{background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:-6px}
+.burger{background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:calc(var(--ico) * -.104);margin-top:calc(var(--ico) * -.23)}
 
 /* Menu */
-#menu{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);color:#f2efec;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto 1fr auto;padding:calc(18px + env(safe-area-inset-top,0px)) var(--gutR) calc(22px + env(safe-area-inset-bottom,0px)) var(--gut);opacity:0;pointer-events:none;transition:opacity .9s ease}
+#menu{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);color:#f2efec;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto 1fr auto;padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) max(var(--edge),env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px));opacity:0;pointer-events:none;transition:opacity .9s ease}
 #menu.open{opacity:1;pointer-events:auto}
 #menu.open nav{opacity:1}
 #menu .frag{opacity:0;transition:opacity .5s}
@@ -60,7 +65,7 @@ body[data-section="home"] header.top,body[data-section="weddings"] header.top{po
 #menu .f1{grid-column:1;grid-row:1}
 #menu .f2{grid-column:1;grid-row:2;align-self:center;transition-delay:.15s}
 #menu .f3{grid-column:1;grid-row:3;align-self:end;transition-delay:.3s}
-#menu .close{grid-column:3;grid-row:1;justify-self:end;align-self:start;background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:-6px}
+#menu .close{grid-column:3;grid-row:1;justify-self:end;align-self:start;background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:calc(var(--ico) * -.104);margin-top:calc(var(--ico) * -.23)}
 #menu nav{opacity:0;transition:opacity 1.1s ease .2s;grid-column:2;grid-row:2;align-self:center;display:flex;flex-direction:column;align-items:center;gap:.05em}
 #menu nav a{font-family:var(--display);font-weight:300;font-size:clamp(40px,7vw,72px);line-height:1.12;text-decoration:none;position:relative}
 #menu nav a::after{content:"";position:absolute;left:0;right:0;bottom:8%;height:1px;background:currentColor;opacity:0;transition:opacity .35s ease}
@@ -98,7 +103,9 @@ body[data-section="home"] header.top,body[data-section="weddings"] header.top{po
 .hero .slide[style]::after{display:none}
 .hero .slide.on{opacity:1}
 .pause{position:absolute;right:calc(var(--gutR) + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;font:400 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;cursor:pointer}
-body.menu-open header.top .logo{opacity:0;visibility:hidden}
+body.menu-open header.top{z-index:90;color:#f2efec;background:transparent;backdrop-filter:none;pointer-events:none}
+body.menu-open header.top .logo{pointer-events:auto}
+body.menu-open .burger{visibility:hidden}
 .hero .tag{position:absolute;left:var(--gut);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5;color:#fff;font-size:12px;letter-spacing:.04em;opacity:.85}
 
 /* Art grid */
@@ -271,7 +278,6 @@ footer.site a{text-decoration:underline;text-underline-offset:2px}
   footer.site .cols{grid-template-columns:1fr;padding-top:24px;padding-bottom:70px;gap:4px}
   footer.site .c-tag{order:1}footer.site .c-con{order:2}footer.site .c-ack{order:3}
   footer.site .flogo{display:block}
-  .logo svg{height:24px}
   #menu{grid-template-columns:auto 1fr auto}
   .proto{display:none}
 }
@@ -279,14 +285,11 @@ footer.site a{text-decoration:underline;text-underline-offset:2px}
 </style>
 
 <header class="top" id="top">
-  <a class="logo" href="#home" aria-label="Rosie Hastie, home"><svg viewBox="20.00 20.00 178.00 65.00" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 80.089844 35.507812 C 80.089844 41.382812 75.878906 46.164062 70.695312 46.164062 C 65.515625 46.164062 61.300781 41.382812 61.300781 35.507812 C 61.300781 29.632812 65.515625 24.855469 70.695312 24.855469 C 75.878906 24.855469 80.089844 29.632812 80.089844 35.507812 Z M 84.941406 35.507812 C 84.941406 26.957031 78.554688 20 70.699219 20 L 20 20 L 20 51.101562 L 24.851562 51.101562 L 24.851562 24.855469 L 60.359375 24.855469 C 57.941406 27.636719 56.453125 31.386719 56.453125 35.511719 C 56.453125 44.0625 62.84375 51.019531 70.699219 51.019531 C 78.554688 51.019531 84.945312 44.0625 84.945312 35.511719 M 107.796875 73.34375 C 106.167969 73.34375 104.476562 73.007812 102.742188 72.328125 C 98.472656 70.652344 95.253906 67.382812 94.066406 66.054688 C 91.003906 62.625 86.652344 62.226562 84.109375 63.59375 C 81.710938 64.878906 80.902344 67.539062 81.824219 71.078125 L 77.132812 72.308594 C 75.628906 66.554688 77.382812 61.699219 81.816406 59.3125 C 86.800781 56.632812 93.472656 58.105469 97.683594 62.816406 C 98.523438 63.757812 106.070312 71.859375 112.226562 66.808594 C 113.519531 65.746094 114.183594 64.640625 114.261719 63.429688 C 114.457031 60.332031 111.042969 56.726562 109.207031 54.789062 C 108.78125 54.335938 108.410156 53.945312 108.128906 53.609375 C 105.109375 50.003906 104.1875 45.9375 105.601562 42.457031 C 106.960938 39.113281 110.277344 36.785156 114.265625 36.378906 C 119.464844 35.851562 124.640625 38.644531 128.109375 43.855469 L 124.074219 46.546875 C 120.535156 41.238281 116.378906 41.042969 114.757812 41.210938 C 112.5625 41.433594 110.773438 42.609375 110.09375 44.285156 C 109.367188 46.070312 109.992188 48.277344 111.847656 50.492188 C 112.03125 50.710938 112.355469 51.054688 112.726562 51.449219 C 115.070312 53.921875 119.429688 58.527344 119.101562 63.734375 C 118.941406 66.332031 117.660156 68.628906 115.300781 70.5625 C 113.050781 72.410156 110.507812 73.34375 107.796875 73.34375 Z M 107.796875 73.34375 M 174.109375 66.226562 L 192.996094 66.226562 C 192.5 62.394531 190.542969 57.167969 183.566406 57.167969 C 180.296875 57.167969 175.007812 58.410156 174.109375 66.226562 Z M 183.566406 85 C 176.332031 85 170.328125 78.949219 169.289062 71.082031 L 140.722656 71.082031 L 140.722656 84.296875 L 135.875 84.296875 L 135.875 66.230469 L 169.242188 66.230469 C 170.070312 57.578125 175.398438 52.3125 183.566406 52.3125 C 192.46875 52.3125 198 58.574219 198 68.65625 L 198 71.082031 L 174.195312 71.082031 C 175.125 76.253906 178.972656 80.144531 183.566406 80.144531 C 188.15625 80.144531 190.152344 78.464844 191.886719 75.945312 L 195.878906 78.699219 C 192.882812 83.054688 189.085938 85 183.566406 85 Z M 183.566406 85 M 142.523438 54.738281 C 142.523438 56.726562 140.914062 58.339844 138.929688 58.339844 C 136.945312 58.339844 135.335938 56.726562 135.335938 54.738281 C 135.335938 52.75 136.945312 51.140625 138.929688 51.140625 C 140.914062 51.140625 142.523438 52.75 142.523438 54.738281 Z M 142.523438 54.738281"/></svg></a>
+  <a class="logo" href="#home" aria-label="Rosie Hastie, home"><svg class="lp lp-ro" viewBox="20 20 178 65" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 80.089844 35.507812 C 80.089844 41.382812 75.878906 46.164062 70.695312 46.164062 C 65.515625 46.164062 61.300781 41.382812 61.300781 35.507812 C 61.300781 29.632812 65.515625 24.855469 70.695312 24.855469 C 75.878906 24.855469 80.089844 29.632812 80.089844 35.507812 Z M 84.941406 35.507812 C 84.941406 26.957031 78.554688 20 70.699219 20 L 20 20 L 20 51.101562 L 24.851562 51.101562 L 24.851562 24.855469 L 60.359375 24.855469 C 57.941406 27.636719 56.453125 31.386719 56.453125 35.511719 C 56.453125 44.0625 62.84375 51.019531 70.699219 51.019531 C 78.554688 51.019531 84.945312 44.0625 84.945312 35.511719 "/></svg><svg class="lp lp-s" viewBox="20 20 178 65" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 107.796875 73.34375 C 106.167969 73.34375 104.476562 73.007812 102.742188 72.328125 C 98.472656 70.652344 95.253906 67.382812 94.066406 66.054688 C 91.003906 62.625 86.652344 62.226562 84.109375 63.59375 C 81.710938 64.878906 80.902344 67.539062 81.824219 71.078125 L 77.132812 72.308594 C 75.628906 66.554688 77.382812 61.699219 81.816406 59.3125 C 86.800781 56.632812 93.472656 58.105469 97.683594 62.816406 C 98.523438 63.757812 106.070312 71.859375 112.226562 66.808594 C 113.519531 65.746094 114.183594 64.640625 114.261719 63.429688 C 114.457031 60.332031 111.042969 56.726562 109.207031 54.789062 C 108.78125 54.335938 108.410156 53.945312 108.128906 53.609375 C 105.109375 50.003906 104.1875 45.9375 105.601562 42.457031 C 106.960938 39.113281 110.277344 36.785156 114.265625 36.378906 C 119.464844 35.851562 124.640625 38.644531 128.109375 43.855469 L 124.074219 46.546875 C 120.535156 41.238281 116.378906 41.042969 114.757812 41.210938 C 112.5625 41.433594 110.773438 42.609375 110.09375 44.285156 C 109.367188 46.070312 109.992188 48.277344 111.847656 50.492188 C 112.03125 50.710938 112.355469 51.054688 112.726562 51.449219 C 115.070312 53.921875 119.429688 58.527344 119.101562 63.734375 C 118.941406 66.332031 117.660156 68.628906 115.300781 70.5625 C 113.050781 72.410156 110.507812 73.34375 107.796875 73.34375 Z M 107.796875 73.34375 "/></svg><svg class="lp lp-ie" viewBox="20 20 178 65" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 174.109375 66.226562 L 192.996094 66.226562 C 192.5 62.394531 190.542969 57.167969 183.566406 57.167969 C 180.296875 57.167969 175.007812 58.410156 174.109375 66.226562 Z M 183.566406 85 C 176.332031 85 170.328125 78.949219 169.289062 71.082031 L 140.722656 71.082031 L 140.722656 84.296875 L 135.875 84.296875 L 135.875 66.230469 L 169.242188 66.230469 C 170.070312 57.578125 175.398438 52.3125 183.566406 52.3125 C 192.46875 52.3125 198 58.574219 198 68.65625 L 198 71.082031 L 174.195312 71.082031 C 175.125 76.253906 178.972656 80.144531 183.566406 80.144531 C 188.15625 80.144531 190.152344 78.464844 191.886719 75.945312 L 195.878906 78.699219 C 192.882812 83.054688 189.085938 85 183.566406 85 Z M 183.566406 85 M 142.523438 54.738281 C 142.523438 56.726562 140.914062 58.339844 138.929688 58.339844 C 136.945312 58.339844 135.335938 56.726562 135.335938 54.738281 C 135.335938 52.75 136.945312 51.140625 138.929688 51.140625 C 140.914062 51.140625 142.523438 52.75 142.523438 54.738281 Z M 142.523438 54.738281"/></svg></a>
   <button class="burger" id="openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 6 23 C 5.449219 23 5 23.449219 5 24 C 5 24.550781 5.449219 25 6 25 Z M 42 25 C 42.550781 25 43 24.550781 43 24 C 43 23.449219 42.550781 23 42 23 Z M 6 11 C 5.449219 11 5 11.449219 5 12 C 5 12.550781 5.449219 13 6 13 Z M 42 13 C 42.550781 13 43 12.550781 43 12 C 43 11.449219 42.550781 11 42 11 Z M 6 35 C 5.449219 35 5 35.449219 5 36 C 5 36.550781 5.449219 37 6 37 Z M 42 37 C 42.550781 37 43 36.550781 43 36 C 43 35.449219 42.550781 35 42 35 Z M 6 24 L 6 25 L 42 25 L 42 23 L 6 23 Z M 6 12 L 6 13 L 42 13 L 42 11 L 6 11 Z M 6 36 L 6 37 L 42 37 L 42 35 L 6 35 Z M 6 36"/></svg></span></button>
 </header>
 
 <div id="menu" role="dialog" aria-modal="true" aria-label="Main menu">
-  <span class="frag f1"><svg viewBox="0 0 65.03064 31.098938" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 58.925781 15.074219 C 58.925781 20.789062 54.820312 25.429688 49.789062 25.429688 C 44.761719 25.429688 40.652344 20.789062 40.652344 15.074219 C 40.652344 9.359375 44.761719 4.71875 49.789062 4.71875 C 54.820312 4.71875 58.925781 9.359375 58.925781 15.074219 Z M 63.644531 15.074219 C 63.644531 6.757812 57.421875 0 49.789062 0 L 0.445312 0 L 0.445312 30.222656 L 5.160156 30.222656 L 5.160156 4.71875 L 39.714844 4.71875 C 37.363281 7.425781 35.921875 11.054688 35.921875 15.074219 C 35.921875 23.394531 42.140625 30.148438 49.773438 30.148438 C 57.410156 30.148438 63.628906 23.394531 63.628906 15.074219"/></svg></span>
-  <span class="frag f2"><svg viewBox="0 0 51.562622 37.043823" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 30.878906 36.113281 C 29.28125 36.113281 27.640625 35.785156 25.9375 35.125 C 21.773438 33.5 18.621094 30.304688 17.472656 29.007812 C 14.488281 25.664062 10.234375 25.273438 7.757812 26.601562 C 5.414062 27.855469 4.621094 30.453125 5.53125 33.902344 L 0.949219 35.097656 C -0.511719 29.484375 1.1875 24.753906 5.515625 22.421875 C 10.382812 19.8125 16.890625 21.246094 21.011719 25.84375 C 21.832031 26.753906 29.191406 34.664062 35.207031 29.738281 C 36.476562 28.707031 37.117188 27.632812 37.191406 26.4375 C 37.386719 23.425781 34.042969 19.902344 32.25 18.019531 C 31.832031 17.574219 31.476562 17.199219 31.191406 16.871094 C 28.234375 13.347656 27.339844 9.394531 28.726562 5.988281 C 30.058594 2.734375 33.296875 0.464844 37.191406 0.0625 C 42.265625 -0.460938 47.3125 2.273438 50.699219 7.347656 L 46.761719 9.976562 C 43.3125 4.796875 39.25 4.617188 37.667969 4.78125 C 35.519531 5.003906 33.789062 6.136719 33.117188 7.78125 C 32.414062 9.527344 33.011719 11.675781 34.832031 13.824219 C 35.011719 14.035156 35.324219 14.378906 35.699219 14.75 C 37.984375 17.167969 42.238281 21.648438 41.921875 26.722656 C 41.757812 29.246094 40.519531 31.484375 38.207031 33.378906 C 36.011719 35.1875 33.535156 36.097656 30.878906 36.097656"/></svg></span>
-  <span class="frag f3"><svg viewBox="0 0 62.749146 33.855164" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 38.675781 15.019531 L 57.503906 15.019531 C 57.015625 11.207031 55.066406 5.992188 48.097656 5.992188 C 44.835938 5.992188 39.558594 7.226562 38.675781 15.019531 Z M 48.097656 33.710938 C 40.886719 33.710938 34.894531 27.6875 33.855469 19.851562 L 5.375 19.851562 L 5.375 33.007812 L 0.542969 33.007812 L 0.542969 15.019531 L 33.8125 15.019531 C 34.632812 6.402344 39.957031 1.160156 48.097656 1.160156 C 56.972656 1.160156 62.492188 7.394531 62.492188 17.425781 L 62.492188 19.851562 L 38.75 19.851562 C 39.679688 25.003906 43.523438 28.878906 48.097656 28.878906 C 52.671875 28.878906 54.667969 27.199219 56.390625 24.699219 L 60.371094 27.445312 C 57.382812 31.789062 53.601562 33.710938 48.097656 33.710938 Z M 48.097656 33.710938 M 7.175781 3.582031 C 7.175781 5.566406 5.574219 7.167969 3.589844 7.167969 C 1.609375 7.167969 0.0078125 5.566406 0.0078125 3.582031 C 0.0078125 1.601562 1.609375 0 3.589844 0 C 5.574219 0 7.175781 1.601562 7.175781 3.582031 Z M 7.175781 3.582031"/></svg></span>
   <button class="close" id="closeMenu" aria-label="Close menu"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 36.707031 12.707031 C 37.097656 12.316406 37.097656 11.683594 36.707031 11.292969 C 36.316406 10.902344 35.683594 10.902344 35.292969 11.292969 Z M 11.292969 35.292969 C 10.902344 35.683594 10.902344 36.316406 11.292969 36.707031 C 11.683594 37.097656 12.316406 37.097656 12.707031 36.707031 Z M 12.707031 11.292969 C 12.316406 10.902344 11.683594 10.902344 11.292969 11.292969 C 10.902344 11.683594 10.902344 12.316406 11.292969 12.707031 Z M 35.292969 36.707031 C 35.683594 37.097656 36.316406 37.097656 36.707031 36.707031 C 37.097656 36.316406 37.097656 35.683594 36.707031 35.292969 Z M 36 12 L 35.292969 11.292969 L 11.292969 35.292969 L 12.707031 36.707031 L 36.707031 12.707031 Z M 12 12 L 11.292969 12.707031 L 35.292969 36.707031 L 36.707031 35.292969 L 12.707031 11.292969 Z M 12 12"/></svg></span></button>
   <nav>
     <a href="#art">Art</a>
@@ -569,8 +572,26 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
     if(h==="wedding-project"||h==="commercial-project"||h==="art-project")setTimeout(function(){window.dispatchEvent(new Event("resize"))},50);
     var f=document.getElementById("foot"); f.classList.remove("seen"); obs.observe(f);
   }
-  function openMenu(){menu.classList.add("open");document.body.classList.add("menu-open");openB.setAttribute("aria-expanded","true");document.getElementById("closeMenu").focus()}
-  function closeMenu(){menu.classList.remove("open");document.body.classList.remove("menu-open");openB.setAttribute("aria-expanded","false")}
+  /* Logo accordion: RO stays, S and IE travel to their menu positions */
+  var lpS=document.querySelector("header.top .lp-s"), lpI=document.querySelector("header.top .lp-ie");
+  function edge(){return parseFloat(getComputedStyle(menu).paddingLeft)||16}
+  function placeParts(open){
+    if(!lpS||!lpI) return;
+    if(!open){lpS.style.transform="";lpI.style.transform="";return}
+    lpS.style.transition=lpI.style.transition="none";
+    lpS.style.transform=lpI.style.transform="";
+    var rs=lpS.querySelector("path").getBoundingClientRect(), ri=lpI.querySelector("path").getBoundingClientRect();
+    void lpS.offsetWidth;
+    lpS.style.transition=lpI.style.transition="";
+    var e=edge(), W=innerWidth, H=innerHeight, mob=W<=760, sx,sy,ix,iy;
+    if(mob){ sx=W-e-rs.width; sy=H*0.2; ix=e; iy=H*0.78-ri.height; }
+    else   { sx=e; sy=(H-rs.height)/2; ix=e; iy=H-e-ri.height; }
+    lpS.style.transform="translate("+(sx-rs.left)+"px,"+(sy-rs.top)+"px)";
+    lpI.style.transform="translate("+(ix-ri.left)+"px,"+(iy-ri.top)+"px)";
+  }
+  window.addEventListener("resize",function(){ if(menu.classList.contains("open")) placeParts(true); });
+  function openMenu(){placeParts(true);menu.classList.add("open");document.body.classList.add("menu-open");openB.setAttribute("aria-expanded","true");document.getElementById("closeMenu").focus()}
+  function closeMenu(){placeParts(false);menu.classList.remove("open");document.body.classList.remove("menu-open");openB.setAttribute("aria-expanded","false")}
   openB.onclick=openMenu; document.getElementById("closeMenu").onclick=closeMenu;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
 
