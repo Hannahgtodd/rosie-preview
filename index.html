@@ -98,7 +98,7 @@ body[data-section="home"] header.top,body[data-section="weddings"] header.top{po
 .t-hall{--g:linear-gradient(90deg,#c69a6b 0%,#e8d3b4 25%,#9b7a59 50%,#e3cfb0 75%,#a4825f 100%)}
 
 /* Home */
-.hero{position:relative;height:100vh;min-height:520px;background:#000}
+.hero{cursor:pointer;position:relative;height:100vh;min-height:520px;background:#000}
 .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
 .hero .slide[style]::after{display:none}
 .hero .slide.on{opacity:1}
@@ -592,7 +592,8 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
   window.addEventListener("resize",function(){ if(menu.classList.contains("open")) placeParts(true); });
   function openMenu(kb){placeParts(true);menu.classList.add("open");document.body.classList.add("menu-open");openB.setAttribute("aria-expanded","true");if(kb)document.getElementById("closeMenu").focus()}
   function closeMenu(){placeParts(false);menu.classList.remove("open");document.body.classList.remove("menu-open");openB.setAttribute("aria-expanded","false")}
-  openB.onclick=function(e){openMenu(e.detail===0)}; document.getElementById("closeMenu").onclick=closeMenu;
+  openB.onclick=function(e){openMenu(e.detail===0)};
+  document.getElementById("hero").addEventListener("click",function(e){ if(e.target.closest("#pause")) return; openMenu(false); }); document.getElementById("closeMenu").onclick=closeMenu;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
 
   var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("seen")})},{threshold:.15});
