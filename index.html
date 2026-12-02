@@ -56,7 +56,7 @@ header.top.solid{background:var(--bg)}
 body[data-section="home"] header.top{position:fixed;left:0;right:0;color:#fff;background:transparent}
 body[data-section="weddings"] header.top{position:fixed;left:0;right:0;background:transparent}
 body[data-section="weddings"].wed-many header.top .logo{visibility:hidden}
-body.menu-open header.top .logo{visibility:visible}
+body[data-section].menu-open header.top .logo{visibility:visible}
 .burger{background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:calc(var(--ico) * -.104);margin-top:calc(var(--ico) * -.23)}
 
 /* Menu */
@@ -173,6 +173,8 @@ body[data-section="home"] .fab{display:none}
 .print:hover span,.print:focus-visible span{opacity:1}
 .print.off{opacity:0;pointer-events:none}
 #wTitle.flying{position:relative;z-index:95}
+.wstack{transition:opacity .4s ease}
+body.menu-open #v-weddings .wstack{opacity:0}
 @media (max-width:760px){
   .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
   .wstage.many .rail.top{display:flex}
@@ -424,7 +426,7 @@ When you see a beautiful photo, it can take your breath away. It feels almost ma
 <!-- WEDDINGS -->
 <section class="view" id="v-weddings">
   <div class="wstage many" id="wStage">
-    <div class="rail top"><a class="print" href="#wedding-project" data-type="wedding" style="--h:72%"><img src="img/wed-natasha-daniel.jpg" alt="Natasha + Daniel" style="object-position:center" loading="lazy"><span>Natasha + Daniel</span></a><a class="print" href="#wedding-project" data-type="proposal" style="--h:48%"><img src="img/wed-ben-jonathan.jpg" alt="Ben + Jonathan" style="object-position:center" loading="lazy"><span>Ben + Jonathan</span></a></div>
+    <div class="rail top"><a class="print" href="#wedding-project" data-type="wedding" style="--h:72%"><img src="img/wed-natasha-daniel.jpg" alt="Natasha + Daniel" style="object-position:center" loading="lazy"><span>Natasha + Daniel</span></a><a class="print" href="#wedding-project" data-type="proposal" style="--h:48%"><img src="img/wed-ben-jonathan.jpg" alt="Ben + Jonathan" style="object-position:center" loading="lazy"><span>Ben + Jonathan</span></a><a class="print" href="#wedding-project" data-type="elopement" style="--h:90%"><img src="img/wed-helen-brin.jpg" alt="Helen + Brin" style="object-position:center" loading="lazy"><span>Helen + Brin</span></a><a class="print" href="#wedding-project" data-type="wedding" style="--h:40%"><img src="img/wed-qinqin-john.jpg" alt="Qin Qin + John" style="object-position:center" loading="lazy"><span>Qin Qin + John</span></a><a class="print" href="#wedding-project" data-type="proposal" style="--h:66%"><img src="img/wed-megan-steffi.jpg" alt="Megan + Steffi" style="object-position:center" loading="lazy"><span>Megan + Steffi</span></a><a class="print" href="#wedding-project" data-type="wedding" style="--h:100%"><img src="img/wed-freya-nick.jpg" alt="Freya + Nick" style="object-position:center" loading="lazy"><span>Freya + Nick</span></a></div>
     <div class="wstack" role="group" aria-label="Show">
       <button type="button" data-f="proposal" aria-pressed="false">Proposals</button>
       <h1><button type="button" id="wTitle" data-f="wedding" aria-pressed="false">Weddings</button></h1>
@@ -583,7 +585,7 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
     document.getElementById("filterBtn").hidden=(h!=="commercial");
     document.getElementById("filter").classList.remove("open");
     closeMenu(); window.scrollTo(0,0);
-    if(h==="weddings") flipTitle();
+    if(h==="weddings"){ alignTitle(); flipTitle(); }
     if(h==="wedding-project"||h==="commercial-project"||h==="art-project")setTimeout(function(){window.dispatchEvent(new Event("resize"))},50);
     var f=document.getElementById("foot"); f.classList.remove("seen"); obs.observe(f);
   }
@@ -653,6 +655,14 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
     flipFrom=this.getBoundingClientRect(); this.style.visibility="hidden";
     var me=this; setTimeout(function(){me.style.visibility=""},1000);
   });
+  function alignTitle(){
+    var t=document.getElementById("wTitle"), st=document.querySelector("#v-weddings .wstack"), m=menu.querySelector('nav a[href="#weddings"]');
+    if(!t||!st||!m||!document.getElementById("v-weddings").classList.contains("on")) return;
+    st.style.transform="";
+    var a=m.getBoundingClientRect(), b=t.getBoundingClientRect();
+    st.style.transform="translate("+Math.round((a.left+a.width/2)-(b.left+b.width/2))+"px,"+Math.round((a.top+a.height/2)-(b.top+b.height/2))+"px)";
+  }
+  window.addEventListener("resize",alignTitle);
   function flipTitle(){
     var t=document.getElementById("wTitle"), v=document.getElementById("v-weddings");
     if(!flipFrom||!t) return; var r0=flipFrom; flipFrom=null;
