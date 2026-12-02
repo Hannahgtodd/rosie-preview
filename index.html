@@ -51,9 +51,9 @@ img{-webkit-user-drag:none}
 .pill:hover,.pill:focus-visible{background:#f2efec;color:#000}
 
 /* Header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:flex-start;padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) 16px max(var(--edge),env(safe-area-inset-left,0px));font-size:24px;background:transparent;transition:background .3s}
-header.top.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
-body[data-section="home"] header.top,body[data-section="weddings"] header.top{position:fixed;left:0;right:0;color:#fff}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:flex-start;padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) 16px max(var(--edge),env(safe-area-inset-left,0px));font-size:24px;background:var(--bg)}
+header.top.solid{background:var(--bg)}
+body[data-section="home"] header.top,body[data-section="weddings"] header.top{position:fixed;left:0;right:0;color:#fff;background:transparent}
 .burger{background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:calc(var(--ico) * -.104);margin-top:calc(var(--ico) * -.23)}
 
 /* Menu */
