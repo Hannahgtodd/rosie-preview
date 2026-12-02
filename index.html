@@ -21,7 +21,7 @@
 }
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:400;font-size:var(--h5);line-height:var(--lh);transition:background .5s,color .5s}
 body[data-section="art"],body[data-section="home"]{--bg:#000;--fg:#f2efec;--muted:#9a948f;--rule:rgba(255,255,255,.16);color-scheme:dark}
-body[data-section="weddings"]{--bg:#000;--fg:#f2efec;--muted:#9a948f;--rule:rgba(255,255,255,.16);color-scheme:dark}
+body[data-section="weddings"]{--bg:var(--blush);--fg:#1d1916;--muted:#7a6f68;--rule:rgba(60,40,30,.16);color-scheme:light}
 body[data-section="wedding-project"],body[data-section="enquiries"]{--bg:var(--blush);--fg:#1d1916;--muted:#7a6f68;--rule:rgba(60,40,30,.16)}
 body[data-section="commercial"],body[data-section="commercial-project"],body[data-section="info"]{--bg:#fff;--fg:#111;--muted:#77716c}
 body[data-section="art-project"]{--bg:#000;--fg:#f2efec;--muted:#9a948f;--rule:rgba(255,255,255,.16);color-scheme:dark}
@@ -53,7 +53,10 @@ img{-webkit-user-drag:none}
 /* Header */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:flex-start;padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) 16px max(var(--edge),env(safe-area-inset-left,0px));font-size:24px;background:var(--bg)}
 header.top.solid{background:var(--bg)}
-body[data-section="home"] header.top,body[data-section="weddings"] header.top{position:fixed;left:0;right:0;color:#fff;background:transparent}
+body[data-section="home"] header.top{position:fixed;left:0;right:0;color:#fff;background:transparent}
+body[data-section="weddings"] header.top{position:fixed;left:0;right:0;background:transparent}
+body[data-section="weddings"].wed-many header.top .logo{visibility:hidden}
+body.menu-open header.top .logo{visibility:visible}
 .burger{background:none;border:0;color:inherit;cursor:pointer;padding:0;margin-right:calc(var(--ico) * -.104);margin-top:calc(var(--ico) * -.23)}
 
 /* Menu */
@@ -149,19 +152,34 @@ body[data-section="home"] .fab{display:none}
 #filter label{display:flex;justify-content:space-between;gap:20px;padding:6px 0;font-size:14px;cursor:pointer;border-bottom:1px solid var(--rule)}
 #filter label:last-child{border:0}
 
-/* Weddings list */
-.wed{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding-block:110px 90px;overflow:hidden}
-.wed-bg{position:absolute;inset:0;opacity:0;transition:opacity .7s}
-.wed-bg.on{opacity:.75}
-.wed-bg{transition:opacity .5s}
-.wed ul{position:relative;list-style:none;margin:0;padding:0;text-align:center}
-.wed li a{font-family:var(--display);font-weight:300;font-size:var(--h2);line-height:var(--lh);text-decoration:none;display:inline-flex;align-items:center;gap:14px;background:linear-gradient(currentColor,currentColor) 0 92%/0 1px no-repeat;transition:background-size .4s}
-.wed li a:hover,.wed li a:focus-visible{background-size:100% 1px}
-.wed li .th{display:none;width:44px;height:44px;flex:none}
-.wed-cta{position:relative;margin-top:36px;text-align:center}
+/* Weddings: prints on a rail along the bottom edge (and from the top once there are 8+) */
+.wstage{box-sizing:border-box;position:relative;height:100vh;height:100svh;min-height:540px;padding:var(--edge);display:grid;grid-template-rows:var(--wtop,auto) 1fr auto;gap:var(--wgap);--wgap:clamp(10px,1.6vw,28px);--rail:38svh}
+.wstack{grid-row:2;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(var(--logoW) * .365)}
+.wstack button{font:300 clamp(30px,4.7vw,48px)/1.12 var(--display);color:inherit;background:none;border:0;padding:0;cursor:pointer;position:relative;transition:opacity .3s}
+.wstack h1{margin:0;font:inherit}
+.wstack button::after{content:"";position:absolute;left:0;right:0;bottom:8%;height:1px;background:currentColor;opacity:0;transition:opacity .35s}
+.wstack button:hover::after,.wstack button.on::after{opacity:1}
+.wstage.filtering .wstack button:not(.on){opacity:.35}
+.wenq{margin-top:22px;font:400 var(--h5) var(--body);color:inherit;text-decoration:underline;text-underline-offset:3px}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wgap);height:var(--rail)}
+.rail.bottom{grid-row:3;align-items:end}
+.rail.top{grid-row:1;align-items:start;display:none}
+.wstage.many{--rail:28svh;--wtop:var(--rail)}
+.wstage.many .rail.top{display:grid}
+.wstage.many .wstack{padding-top:0}
+.print{box-sizing:border-box;position:relative;display:block;height:var(--h);overflow:hidden;background:#e9dccf;transition:opacity .35s}
+.print img{width:100%;height:100%;object-fit:cover;display:block}
+.print span{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#fff;font:300 clamp(16px,1.5vw,22px)/1.1 var(--display);background:rgba(0,0,0,.1);opacity:0;transition:opacity .25s}
+.print:hover span,.print:focus-visible span{opacity:1}
+.print.off{opacity:0;pointer-events:none}
+#wTitle.flying{position:relative;z-index:95}
+@media (max-width:760px){
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
+  .wstage.many .rail.top{display:flex}
+  .print{flex:0 0 42vw;scroll-snap-align:start}
+}
 .btn{display:inline-block;font:400 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border:1px solid currentColor;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 0/0 100% no-repeat;transition:background-size .35s,color .35s;cursor:pointer;color:inherit}
 .btn:hover{background-size:100% 100%;color:var(--bg)}
-@media (hover:none){.wed li .th{display:block}.wed li a{font-size:26px}}
 
 /* Project pages */
 .proj{padding-block:10px 40px}
@@ -405,23 +423,15 @@ When you see a beautiful photo, it can take your breath away. It feels almost ma
 
 <!-- WEDDINGS -->
 <section class="view" id="v-weddings">
-  <h1 class="sr">Weddings</h1>
-  <div class="wed wrap">
-    <div class="wed-bg ph real" id="wedBg" style="--g:url(img/wed-qinqin-john.jpg) center/cover no-repeat"></div>
-    <div>
-      <ul id="wedList">
-        <li><a href="#wedding-project" data-bg="url(img/wed-qinqin-john.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-qinqin-john.jpg) center/cover no-repeat"></span>Qin Qin + John</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-bianca-tom.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-bianca-tom.jpg) center/cover no-repeat"></span>Bianca + Tom</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-freya-nick.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-freya-nick.jpg) center/cover no-repeat"></span>Freya + Nick</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-genevieve-ollie.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-genevieve-ollie.jpg) center/cover no-repeat"></span>Genevieve + Ollie</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-megan-steffi.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-megan-steffi.jpg) center/cover no-repeat"></span>Megan + Steffi</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-helen-brin.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-helen-brin.jpg) center/cover no-repeat"></span>Helen + Brin</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-kelly-leigh.jpg) 90% 100%/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-kelly-leigh.jpg) 90% 100%/cover no-repeat"></span>Kelly + Leigh</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-natasha-daniel.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-natasha-daniel.jpg) center/cover no-repeat"></span>Natasha + Daniel</a></li>
-        <li><a href="#wedding-project" data-bg="url(img/wed-ben-jonathan.jpg) center/cover no-repeat"><span class="th ph real" style="--g:url(img/wed-ben-jonathan.jpg) center/cover no-repeat"></span>Ben + Jonathan</a></li>
-      </ul>
-      <div class="wed-cta"><a class="btn" href="#enquiries">Wedding enquiries</a></div>
+  <div class="wstage many" id="wStage">
+    <div class="rail top"><a class="print" href="#wedding-project" data-type="wedding" style="--h:72%"><img src="img/wed-natasha-daniel.jpg" alt="Natasha + Daniel" style="object-position:center" loading="lazy"><span>Natasha + Daniel</span></a><a class="print" href="#wedding-project" data-type="proposal" style="--h:48%"><img src="img/wed-ben-jonathan.jpg" alt="Ben + Jonathan" style="object-position:center" loading="lazy"><span>Ben + Jonathan</span></a></div>
+    <div class="wstack" role="group" aria-label="Show">
+      <button type="button" data-f="proposal" aria-pressed="false">Proposals</button>
+      <h1><button type="button" id="wTitle" data-f="wedding" aria-pressed="false">Weddings</button></h1>
+      <button type="button" data-f="elopement" aria-pressed="false">Elopements</button>
+      <a class="wenq" href="#enquiries">Wedding enquiries</a>
     </div>
+    <div class="rail bottom"><a class="print" href="#wedding-project" data-type="wedding" style="--h:64%"><img src="img/wed-qinqin-john.jpg" alt="Qin Qin + John" style="object-position:center" loading="lazy"><span>Qin Qin + John</span></a><a class="print" href="#wedding-project" data-type="wedding" style="--h:64%"><img src="img/wed-bianca-tom.jpg" alt="Bianca + Tom" style="object-position:center" loading="lazy"><span>Bianca + Tom</span></a><a class="print" href="#wedding-project" data-type="wedding" style="--h:30%"><img src="img/wed-freya-nick.jpg" alt="Freya + Nick" style="object-position:center" loading="lazy"><span>Freya + Nick</span></a><a class="print" href="#wedding-project" data-type="wedding" style="--h:62%"><img src="img/wed-genevieve-ollie.jpg" alt="Genevieve + Ollie" style="object-position:center" loading="lazy"><span>Genevieve + Ollie</span></a><a class="print" href="#wedding-project" data-type="proposal" style="--h:100%"><img src="img/wed-megan-steffi.jpg" alt="Megan + Steffi" style="object-position:center" loading="lazy"><span>Megan + Steffi</span></a><a class="print" href="#wedding-project" data-type="elopement" style="--h:53%"><img src="img/wed-helen-brin.jpg" alt="Helen + Brin" style="object-position:center" loading="lazy"><span>Helen + Brin</span></a><a class="print" href="#wedding-project" data-type="elopement" style="--h:64%"><img src="img/wed-kelly-leigh.jpg" alt="Kelly + Leigh" style="object-position:90% 100%" loading="lazy"><span>Kelly + Leigh</span></a></div>
   </div>
 </section>
 
@@ -573,6 +583,7 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
     document.getElementById("filterBtn").hidden=(h!=="commercial");
     document.getElementById("filter").classList.remove("open");
     closeMenu(); window.scrollTo(0,0);
+    if(h==="weddings") flipTitle();
     if(h==="wedding-project"||h==="commercial-project"||h==="art-project")setTimeout(function(){window.dispatchEvent(new Event("resize"))},50);
     var f=document.getElementById("foot"); f.classList.remove("seen"); obs.observe(f);
   }
@@ -624,14 +635,37 @@ VENUE NAME AND LOCATION`;</script><template data-pt-type='blog' data-pt-slidesho
     b[0].onclick=function(){go(-1)}; b[1].onclick=function(){go(1)};
   });
 
-  // wedding hover
-  var bg=document.getElementById("wedBg");
-  document.querySelectorAll("#wedList a").forEach(function(a){
-    function on(){bg.style.setProperty("--g",a.dataset.bg);bg.className="wed-bg ph real on"}
-    a.addEventListener("mouseenter",on); a.addEventListener("focus",on);
-    a.addEventListener("mouseleave",function(){bg.classList.remove("on")});
-    a.addEventListener("blur",function(){bg.classList.remove("on")});
+  // weddings filter: hide/show prints in place, nothing moves
+  var wStage=document.getElementById("wStage");
+  body.classList.toggle("wed-many",wStage.classList.contains("many"));
+  wStage.querySelectorAll(".wstack button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=b.classList.contains("on")?null:b.dataset.f;
+      wStage.querySelectorAll(".wstack button").forEach(function(x){var on=x.dataset.f===f;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});
+      wStage.classList.toggle("filtering",!!f);
+      wStage.querySelectorAll(".print").forEach(function(p){p.classList.toggle("off",!!f&&p.dataset.type!==f)});
+    });
   });
+  // menu "Weddings" glides into the page title while the colours change underneath
+  var flipFrom=null;
+  menu.querySelector('nav a[href="#weddings"]').addEventListener("click",function(e){
+    if(location.hash==="#weddings"){closeMenu();e.preventDefault();return}
+    flipFrom=this.getBoundingClientRect(); this.style.visibility="hidden";
+    var me=this; setTimeout(function(){me.style.visibility=""},1000);
+  });
+  function flipTitle(){
+    var t=document.getElementById("wTitle"), v=document.getElementById("v-weddings");
+    if(!flipFrom||!t) return; var r0=flipFrom; flipFrom=null;
+    v.style.animation="none";
+    var r1=t.getBoundingClientRect();
+    t.classList.add("flying");
+    t.style.transition="none"; t.style.color="#f2efec";
+    t.style.transform="translate("+(r0.left+r0.width/2-(r1.left+r1.width/2))+"px,"+(r0.top+r0.height/2-(r1.top+r1.height/2))+"px)";
+    void t.offsetWidth;
+    t.style.transition="transform .9s cubic-bezier(.65,0,.35,1),color .9s ease";
+    t.style.transform=""; t.style.color="";
+    setTimeout(function(){t.classList.remove("flying");t.style.transition="";v.style.animation=""},950);
+  }
 
   // filter
   var fb=document.getElementById("filterBtn"),fp=document.getElementById("filter");
